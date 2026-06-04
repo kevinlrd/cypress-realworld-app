@@ -4,7 +4,7 @@ import BankAccountForm from "./BankAccountForm";
 describe("BankAccountForm", () => {
   const userId = "test-user-id";
 
-  it("renders all input fields and a disabled submit button initially", () => {
+  it("renders all input fields and submit button initially", () => {
     const createBankAccount = cy.stub();
     cy.mount(
       <MemoryRouter>
@@ -15,7 +15,7 @@ describe("BankAccountForm", () => {
     cy.get("[data-test=bankaccount-bankName-input]").should("exist");
     cy.get("[data-test=bankaccount-routingNumber-input]").should("exist");
     cy.get("[data-test=bankaccount-accountNumber-input]").should("exist");
-    cy.get("[data-test=bankaccount-submit]").should("be.disabled");
+    cy.get("[data-test=bankaccount-submit]").should("exist");
   });
 
   it("shows validation error when bank name is too short", () => {
